@@ -18,7 +18,7 @@
 
   h1, h2 { color: #e75480; }
   p { font-size: 18px; }
-
+  
   button {
     padding: 12px 24px;
     font-size: 16px;
@@ -31,8 +31,13 @@
 
   button:hover { transform: scale(1.1); }
 
-  button.yes { background: #ff69b4; color: white; position: relative; }
-  button.no { background: #a0aec0; color: white; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  button.yes {
+    background: #ff69b4; color: white; position: relative;
+  }
+
+  button.no {
+    background: #a0aec0; color: white; position: absolute; top:50%; left:50%; transform: translate(-50%, -50%);
+  }
 
   .hidden { display: none; }
 
@@ -63,20 +68,10 @@
     20%, 60% { transform: translateX(-10px); }
     40%, 80% { transform: translateX(10px); }
   }
-  .shake {
-    animation: shake 0.4s;
-    box-shadow: 0 0 10px red;
-  }
 
-  .floating-bg {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    overflow: hidden;
-  }
+  .shake { animation: shake 0.4s; box-shadow: 0 0 10px red; }
+
+  .floating-bg { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
 
   .floating-bg span {
     position: absolute;
@@ -88,6 +83,8 @@
     100% { transform: translateY(-50px) rotate(360deg); opacity: 0; }
   }
 
+  #loveAnswer { color: #e75480; font-weight: bold; margin: 10px 0; }
+
   .her-message {
     background: rgba(255, 192, 203, 0.2);
     padding: 12px 16px;
@@ -98,13 +95,7 @@
     word-wrap: break-word;
   }
 
-  .signature-statement {
-    margin-top: 15px;
-    font-size: 18px;
-    font-weight: bold;
-    color: #ff3366;
-    text-align: center;
-  }
+  .signature-statement { margin-top: 15px; font-size: 18px; font-weight: bold; color: #ff3366; text-align: center; }
 
 </style>
 </head>
@@ -120,32 +111,32 @@
 <button class="yes" onclick="yesClicked()">Yes 💖</button>
 <button class="no" onmousemove="moveNo(event)">No 🙈</button>
 
-<p id="yesText" class="hidden">
-  Yay!! Bunny chose Octopus 🐙💘
-</p>
+<p id="yesText" class="hidden">Yay!! Bunny chose Octopus 🐙💘</p>
 
 <div class="quiz hidden" id="quiz">
   <h2>Just a few cute questions 🐰🐙</h2>
 
+  <!-- Q1 -->
   <p>1. What makes me happiest?</p>
-  <input type="radio" name="q1" required> Food 🍕<br />
-  <input type="radio" name="q1"> Sleep 😴<br />
-  <input type="radio" name="q1"> Coffee ☕<br />
-
+  <input type="radio" name="q1" onclick="showLove('loveAnswer')"> Food 🍕<br />
+  <input type="radio" name="q1" onclick="showLove('loveAnswer')"> Sleep 😴<br />
+  <input type="radio" name="q1" onclick="showLove('loveAnswer')"> Coffee ☕<br />
   <p id="loveAnswer" class="hidden">You Pagal ❤️</p>
 
+  <!-- Q2 -->
   <p>2. Our perfect date?</p>
-  <input type="radio" name="q2" required> Candle night dinner 🕯️🍽️<br />
-  <input type="radio" name="q2"> Beach outing 🌊🏖️<br />
-  <input type="radio" name="q2"> Watching movie via video call 🎬💻<br />
-  <input type="radio" name="q2"> You can tell me in Q3 ✍️<br />
+  <input type="radio" name="q2" /> Candle night dinner 🕯️🍽️<br>
+  <input type="radio" name="q2" /> Beach outing 🌊🏖️<br>
+  <input type="radio" name="q2" /> Watching movie via video call 🎬💻<br>
+  <input type="radio" name="q2" /> You can tell me in Q3 ✍️<br>
 
+  <!-- Q3 -->
   <p style="margin-top: 20px;">3. What am I to you? (Optional)</p>
-  <input type="radio" name="q3" id="friend"> Just a friend 😐<br />
-  <input type="radio" name="q3" id="special"> Someone special 🌸<br />
+  <input type="radio" name="q3" id="friend" /> Just a friend 😐<br />
+  <input type="radio" name="q3" id="special" /> Someone special 🌸<br>
 
   <p>Or tell me in your own words 💭</p>
-  <textarea id="customAnswer" placeholder="Be honest… 😌" required></textarea>
+  <textarea id="customAnswer" placeholder="Be honest… 😌"></textarea>
 
   <br /><br />
   <button class="yes" onclick="finish()">Submit 💌</button>
@@ -180,9 +171,9 @@ function yesClicked() {
   yesText.classList.remove('hidden');
   quiz.classList.remove('hidden');
   noBtn.style.display = 'none';
+
   quiz.scrollIntoView({ behavior: 'smooth' });
 
-  // Play background music
   bgMusic.play().catch(() => console.log("Autoplay blocked"));
 
   // Red hearts floating
@@ -198,7 +189,6 @@ function yesClicked() {
     bg.appendChild(span);
     setTimeout(() => bg.removeChild(span), 5000);
   }, 150);
-
   setTimeout(() => clearInterval(heartInterval), 6000);
 }
 
@@ -207,20 +197,15 @@ function moveNo(e) {
   const padding = 50;
   const btnWidth = noBtn.offsetWidth;
   const btnHeight = noBtn.offsetHeight;
-
   const mouseX = e.clientX;
   const mouseY = e.clientY;
-
   const rect = noBtn.getBoundingClientRect();
   const btnX = rect.left + btnWidth/2;
   const btnY = rect.top + btnHeight/2;
-
   const dx = btnX - mouseX;
   const dy = btnY - mouseY;
   const dist = Math.sqrt(dx*dx + dy*dy);
-
-  const threshold = 100;
-  if(dist < threshold){
+  if(dist < 100){
     const newX = Math.random() * (window.innerWidth - btnWidth - padding*2) + padding;
     const newY = Math.random() * (window.innerHeight - btnHeight - padding*2) + padding;
     noBtn.style.left = newX + 'px';
@@ -228,23 +213,31 @@ function moveNo(e) {
   }
 }
 
-// --- Show love ---
-function showLove() { loveAnswer.classList.remove('hidden'); }
+// --- Show love (Q1) ---
+function showLove(id){
+  const loveMsg = document.getElementById(id);
+  loveMsg.classList.remove('hidden');
+}
 
-// --- Shake textarea ---
+// --- Soften volume while focusing/typing Q3 ---
+textBox.addEventListener('focus', () => {
+  bgMusic.volume = 0.6; // soften to 60%
+});
+textBox.addEventListener('input', () => {
+  bgMusic.volume = 0.6;
+});
+
+// --- Shake textarea for Q3 ---
 function shakeTextBox() {
   if (!textBox.classList.contains('shake')) {
     textBox.classList.add('shake');
     setTimeout(() => textBox.classList.remove('shake'), 400);
   }
 }
-document.querySelectorAll('input[name="q3"]').forEach(radio => {
-  radio.addEventListener('change', shakeTextBox);
-});
-textBox.addEventListener('input', () => textBox.classList.remove('shake'));
 
 // --- Finish ---
 function finish() {
+  bgMusic.volume = 1.0; // restore to full
   const q3Friend = document.getElementById('friend').checked;
   const q3Special = document.getElementById('special').checked;
   const textValue = textBox.value.trim();
@@ -254,7 +247,6 @@ function finish() {
     textBox.focus();
     return;
   }
-
   if (!q3Friend && !q3Special && textValue === "") return;
 
   quiz.classList.add('hidden');
