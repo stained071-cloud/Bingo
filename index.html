@@ -1,314 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<title>Octopus 🐙 & Bunny 🐰 Valentine</title>
-<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Octopus & Bunny Valentine</title>
 <style>
   body {
-    font-family: 'Comic Neue', 'Comic Sans MS', sans-serif;
-    text-align: center;
-    padding: 30px;
     margin: 0;
-    min-height: 100vh;
-    overflow: hidden;
-    background: linear-gradient(135deg, #f6d1f5, #d6e6ff);
-    position: relative;
+    font-family: 'Comic Sans MS', sans-serif;
+    background: #ffe6f0;
+    overflow-x: hidden;
   }
-
   h1, h2 {
-    color: #e75480;
-  }
-
-  p {
-    font-size: 18px;
-  }
-
-  button {
-    padding: 12px 24px;
-    font-size: 16px;
-    border: none;
-    border-radius: 30px;
-    cursor: pointer;
-    margin: 10px;
-    transition: transform 0.2s;
-  }
-
-  button:hover {
-    transform: scale(1.1);
-  }
-
-  button.yes {
-    background: #ff69b4;
-    color: white;
-    position: relative;
-  }
-
-  button.no {
-    background: #a0aec0;
-    color: white;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .hidden { display: none; }
-
-  .quiz {
-    margin-top: 30px;
-    text-align: left;
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  textarea {
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    width: 100%;
-    font-family: 'Comic Neue', sans-serif;
-    font-size: 16px;
-    box-sizing: border-box;
-    margin-top: 5px;
-    resize: vertical;
-    min-height: 80px;
-    transition: box-shadow 0.3s;
-  }
-
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-10px); }
-    40%, 80% { transform: translateX(10px); }
-  }
-  .shake {
-    animation: shake 0.4s;
-    box-shadow: 0 0 10px red;
-  }
-
-  .floating-bg {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
-  .floating-bg span {
-    position: absolute;
-    animation: float 8s linear infinite;
-  }
-
-  @keyframes float {
-    0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(-50px) rotate(360deg); opacity: 0; }
-  }
-
-  #loveAnswer {
-    color: #e75480;
-    font-weight: bold;
-    margin: 10px 0;
-  }
-
-  /* Her message box */
-  .her-message {
-    background: rgba(255, 192, 203, 0.2);
-    padding: 12px 16px;
-    border-radius: 12px;
-    text-align: left;
-    margin: 10px auto;
-    max-width: 500px;
-    word-wrap: break-word;
-  }
-
-  .signature-statement {
-    margin-top: 15px;
-    font-size: 18px;
-    font-weight: bold;
-    color: #ff3366;
     text-align: center;
   }
-
+  .center {
+    text-align: center;
+    margin-top: 20px;
+  }
+  button {
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    margin: 10px;
+    cursor: pointer;
+    border-radius: 12px;
+    border: none;
+    transition: all 0.3s;
+  }
+  #noBtn {
+    position: relative;
+  }
+  #quizSection {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+  }
+  #finalScreen {
+    display: none;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.4rem;
+    color: #d6006c;
+  }
+  /* Floating hearts */
+  .heart {
+    position: absolute;
+    color: red;
+    font-size: 24px;
+    animation: floatUp 5s linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0.7; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
 </style>
 </head>
 <body>
 
-<div class="floating-bg" id="floating-bg"></div>
-
-<h1>Hey Bunny 🐰</h1>
-<p>Your Octopus 🐙 made something just for you 😌</p>
-
-<h2>Will you be my Valentine? 💘</h2>
-
-<button class="yes" onclick="yesClicked()">Yes 💖</button>
-<button class="no" onmousemove="moveNo(event)">No 🙈</button>
-
-<p id="yesText" class="hidden">
-  Yay!! Bunny chose Octopus 🐙💘
-</p>
-
-<div class="quiz hidden" id="quiz">
-  <h2>Just a few cute questions 🐰🐙</h2>
-
-  <p>1. What makes me happiest?</p>
-  <input type="radio" name="q1" onclick="showLove()"> Food 🍕<br />
-  <input type="radio" name="q1" onclick="showLove()"> Sleep 😴<br />
-  <input type="radio" name="q1" onclick="showLove()"> Coffee ☕<br />
-
-  <p id="loveAnswer" class="hidden">You Pagal ❤️</p>
-
-  <p>2. Our perfect date?</p>
-  <input type="radio" name="q2" /> Candle night dinner 🕯️🍽️<br />
-  <input type="radio" name="q2" /> Beach outing 🌊🏖️<br />
-  <input type="radio" name="q2" /> Watching movie via video call 🎬💻<br />
-  <input type="radio" name="q2" /> You can tell me in Q3 ✍️<br />
-
-  <p style="margin-top: 20px;">3. What am I to you? (Optional)</p>
-  <input type="radio" name="q3" id="friend" /> Just a friend 😐<br />
-  <input type="radio" name="q3" id="special" /> Someone special 🌸<br />
-
-  <p>Or tell me in your own words 💭</p>
-  <textarea id="customAnswer" placeholder="Be honest… 😌"></textarea>
-
-  <br /><br />
-  <button class="yes" onclick="finish()">Submit 💌</button>
+<h1>💖 Octopus & Bunny Valentine 💖</h1>
+<div class="center">
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 🙈</button>
 </div>
 
-<div id="finalScreen" class="hidden">
-  <h2>💖 Thank you Sweetheart 💖</h2>
-  <p>Your message made Octopus very happy 🐙</p>
-  <div class="her-message" id="herMessage"></div>
-  <p id="userStatement" class="signature-statement"></p>
+<div id="quizSection">
+  <h2>Quick Question 💌</h2>
+  <form id="quizForm">
+    <p>Do you like Octopus or Bunny more?</p>
+    <input type="radio" name="favorite" value="Octopus" required> Octopus<br>
+    <input type="radio" name="favorite" value="Bunny"> Bunny<br>
+    <p>Write a message:</p>
+    <textarea id="userMessage" rows="4" cols="30" placeholder="Your message here..."></textarea><br>
+    <button type="submit">Send 💌</button>
+  </form>
 </div>
+
+<div id="finalScreen"></div>
+
+<!-- Music -->
+<audio id="bgMusic" preload="auto" loop>
+  <source src="music.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
 
 <script>
-const noBtn = document.querySelector('button.no');
-const yesText = document.getElementById('yesText');
-const quiz = document.getElementById('quiz');
-const loveAnswer = document.getElementById('loveAnswer');
-const bg = document.getElementById('floating-bg');
-const textBox = document.getElementById('customAnswer');
-const finalScreen = document.getElementById('finalScreen');
-const herMessage = document.getElementById('herMessage');
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const quizSection = document.getElementById('quizSection');
+  const finalScreen = document.getElementById('finalScreen');
+  const quizForm = document.getElementById('quizForm');
+  const bgMusic = document.getElementById('bgMusic');
 
-// --- Yes button click ---
-function yesClicked() {
-  yesText.classList.remove('hidden');
-  quiz.classList.remove('hidden');
-  noBtn.style.display = 'none';
+  // Start music and show quiz when Yes clicked
+  yesBtn.addEventListener('click', () => {
+    bgMusic.play().catch(() => console.log("Autoplay blocked"));
+    quizSection.style.display = 'block';
+    yesBtn.style.display = 'none';
+    noBtn.style.display = 'none';
+  });
 
-  quiz.scrollIntoView({ behavior: 'smooth' });
+  // Move No button randomly on hover
+  noBtn.addEventListener('mouseover', () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
 
-  // --- Red hearts floating after Yes ---
-  const redHearts = ['❤️','💖','💘','💝','❣️'];
-  let heartInterval = setInterval(() => {
-    const span = document.createElement('span');
-    span.innerText = redHearts[Math.floor(Math.random()*redHearts.length)];
-    span.style.left = Math.random()*100 + '%';
-    span.style.fontSize = (18 + Math.random()*20) + 'px';
-    span.style.color = 'red';
-    span.style.position = 'absolute';
-    span.style.userSelect = 'none';
-    bg.appendChild(span);
-    setTimeout(() => bg.removeChild(span), 5000);
-  }, 150);
+  // Quiz submit
+  quizForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const favorite = quizForm.favorite.value;
+    const message = document.getElementById('userMessage').value;
+    quizSection.style.display = 'none';
+    finalScreen.style.display = 'block';
+    finalScreen.innerHTML = `💖 You chose: ${favorite}<br>💌 Your message: ${message}`;
+  });
 
-  setTimeout(() => clearInterval(heartInterval), 6000); // longer duration
-}
-
-// --- Move No button ---
-function moveNo(e) {
-  const padding = 50;
-  const btnWidth = noBtn.offsetWidth;
-  const btnHeight = noBtn.offsetHeight;
-
-  const mouseX = e.clientX;
-  const mouseY = e.clientY;
-
-  const rect = noBtn.getBoundingClientRect();
-  const btnX = rect.left + btnWidth/2;
-  const btnY = rect.top + btnHeight/2;
-
-  const dx = btnX - mouseX;
-  const dy = btnY - mouseY;
-  const dist = Math.sqrt(dx*dx + dy*dy);
-
-  const threshold = 100;
-  if(dist < threshold){
-    const newX = Math.random() * (window.innerWidth - btnWidth - padding*2) + padding;
-    const newY = Math.random() * (window.innerHeight - btnHeight - padding*2) + padding;
-    noBtn.style.left = newX + 'px';
-    noBtn.style.top = newY + 'px';
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.textContent = '❤️';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
   }
-}
-
-// --- Show love ---
-function showLove() {
-  loveAnswer.classList.remove('hidden');
-}
-
-// --- Shake textarea ---
-function shakeTextBox() {
-  if (!textBox.classList.contains('shake')) {
-    textBox.classList.add('shake');
-    setTimeout(() => textBox.classList.remove('shake'), 400);
-  }
-}
-document.querySelectorAll('input[name="q3"]').forEach(radio => {
-  radio.addEventListener('change', shakeTextBox);
-});
-textBox.addEventListener('input', () => {
-  textBox.classList.remove('shake');
-});
-
-// --- Finish ---
-function finish() {
-  const q3Friend = document.getElementById('friend').checked;
-  const q3Special = document.getElementById('special').checked;
-  const textValue = textBox.value.trim();
-
-  if ((q3Friend || q3Special) && textValue === "") {
-    shakeTextBox();
-    textBox.focus();
-    return;
-  }
-
-  if (!q3Friend && !q3Special && textValue === "") return;
-
-  quiz.classList.add('hidden');
-  yesText.classList.add('hidden');
-
-  // Show her message in soft container
-  herMessage.innerText = textValue || "No answer provided";
-
-  finalScreen.classList.remove('hidden');
-  finalScreen.scrollIntoView({behavior: 'smooth'});
-
-  // Your signature / statement below message
-  document.getElementById('userStatement').innerText =
-    "I smiled a lot making this, I'm really glad I shared this with you. May God bless you. — Octopus 💖";
-}
-
-// --- Floating emojis ---
-const symbols = ['❤️','🌸','💐','💛','💜'];
-function createFloating() {
-  const span = document.createElement('span');
-  span.innerText = symbols[Math.floor(Math.random()*symbols.length)];
-  span.style.left = Math.random()*100 + '%';
-  span.style.fontSize = (14 + Math.random()*20) + 'px';
-  span.style.opacity = Math.random() * 0.8 + 0.2;
-  bg.appendChild(span);
-
-  setTimeout(() => {
-    bg.removeChild(span);
-  }, 8000);
-}
-setInterval(createFloating, 400);
+  setInterval(createHeart, 300);
 
 </script>
-
 </body>
 </html>
