@@ -12,13 +12,13 @@
     margin: 0;
     min-height: 100vh;
     overflow: hidden;
-    background: linear-gradient(135deg, #f6d1f5, #d6e6ff);
+    background: linear-gradient(135deg, #F6D1F5, #D6E6FF);
     position: relative;
   }
 
-  h1, h2 { color: #e75480; }
+  h1, h2 { color: #E75480; }
   p { font-size: 18px; }
-  
+
   button {
     padding: 12px 24px;
     font-size: 16px;
@@ -32,11 +32,11 @@
   button:hover { transform: scale(1.1); }
 
   button.yes {
-    background: #ff69b4; color: white; position: relative;
+    background: #FF69B4; color: white; position: relative;
   }
 
   button.no {
-    background: #a0aec0; color: white; position: absolute; top:50%; left:50%; transform: translate(-50%, -50%);
+    background: #A0AEC0; color: white; position: absolute; top:50%; left:50%; transform: translate(-50%, -50%);
   }
 
   .hidden { display: none; }
@@ -83,7 +83,7 @@
     100% { transform: translateY(-50px) rotate(360deg); opacity: 0; }
   }
 
-  #loveAnswer { color: #e75480; font-weight: bold; margin: 10px 0; }
+  #loveAnswer { color: #E75480; font-weight: bold; margin: 10px 0; }
 
   .her-message {
     background: rgba(255, 192, 203, 0.2);
@@ -95,7 +95,7 @@
     word-wrap: break-word;
   }
 
-  .signature-statement { margin-top: 15px; font-size: 18px; font-weight: bold; color: #ff3366; text-align: center; }
+  .signature-statement { margin-top: 15px; font-size: 18px; font-weight: bold; color: #FF3366; text-align: center; }
 
 </style>
 </head>
@@ -104,17 +104,17 @@
 <div class="floating-bg" id="floating-bg"></div>
 
 <h1>Hey Bunny 🐰</h1>
-<p>Your Octopus 🐙 made something just for you 😌</p>
+<p>Your Octopus 🐙 made something just for you ✨</p>
 
-<h2>Will you be my Valentine? 💘</h2>
+<h2>Will you be my Valentine? ❤️</h2>
 
-<button class="yes" onclick="yesClicked()">Yes 💖</button>
-<button class="no" onmousemove="moveNo(event)">No 🙈</button>
+<button class="yes" onclick="yesClicked()">Yes ✨</button>
+<button class="no" onmousemove="moveNo(event)">No 😢</button>
 
-<p id="yesText" class="hidden">Yay!! Bunny chose Octopus 🐙💘</p>
+<p id="yesText" class="hidden">Yay!! Bunny chose Octopus 🐙❤️</p>
 
 <div class="quiz hidden" id="quiz">
-  <h2>Just a few cute questions 🐰🐙</h2>
+  <h2>Just a few cute questions 💕</h2>
 
   <!-- Q1 -->
   <p>1. What makes me happiest?</p>
@@ -125,25 +125,25 @@
 
   <!-- Q2 -->
   <p>2. Our perfect date?</p>
-  <input type="radio" name="q2" /> Candle night dinner 🕯️🍽️<br>
-  <input type="radio" name="q2" /> Beach outing 🌊🏖️<br>
-  <input type="radio" name="q2" /> Watching movie via video call 🎬💻<br>
-  <input type="radio" name="q2" /> You can tell me in Q3 ✍️<br>
+  <input type="radio" name="q2" /> Candle night dinner 🕯️<br>
+  <input type="radio" name="q2" /> Beach outing 🏖️<br>
+  <input type="radio" name="q2" /> Watching movie via video call 🎬<br>
+  <input type="radio" name="q2" /> You can tell me in Q3 💭<br>
 
   <!-- Q3 -->
   <p style="margin-top: 20px;">3. What am I to you? (Optional)</p>
-  <input type="radio" name="q3" id="friend" /> Just a friend 😐<br />
-  <input type="radio" name="q3" id="special" /> Someone special 🌸<br>
+  <input type="radio" name="q3" id="friend" onclick="shakeTextBox()" /> Just a friend 🤝<br />
+  <input type="radio" name="q3" id="special" onclick="shakeTextBox()" /> Someone special 💖<br>
 
-  <p>Or tell me in your own words 💭</p>
-  <textarea id="customAnswer" placeholder="Be honest… 😌"></textarea>
+  <p>Or tell me in your own words 💌</p>
+  <textarea id="customAnswer" placeholder="Be honest… ✍️"></textarea>
 
   <br /><br />
-  <button class="yes" onclick="finish()">Submit 💌</button>
+  <button class="yes" onclick="finish()">Submit 💝</button>
 </div>
 
 <div id="finalScreen" class="hidden">
-  <h2>💖 Thank you Sweetheart 💖</h2>
+  <h2>🎊 Thank you Sweetheart 💕</h2>
   <p>Your message made Octopus very happy 🐙</p>
   <div class="her-message" id="herMessage"></div>
   <p id="userStatement" class="signature-statement"></p>
@@ -166,6 +166,12 @@ const finalScreen = document.getElementById('finalScreen');
 const herMessage = document.getElementById('herMessage');
 const bgMusic = document.getElementById('bgMusic');
 
+// Volume fade configuration
+let volumeFadeInterval = null;
+const FADE_SPEED = 0.02; // How fast volume changes (higher = faster)
+const TYPING_VOLUME = 0.4; // 40% volume when typing
+const NORMAL_VOLUME = 1.0; // 100% normal volume
+
 // --- Yes button click ---
 function yesClicked() {
   yesText.classList.remove('hidden');
@@ -177,7 +183,7 @@ function yesClicked() {
   bgMusic.play().catch(() => console.log("Autoplay blocked"));
 
   // Red hearts floating
-  const redHearts = ['❤️','💖','💘','💝','❣️'];
+  const redHearts = ['❤️','💕','💖','💗','💝'];
   let heartInterval = setInterval(() => {
     const span = document.createElement('span');
     span.innerText = redHearts[Math.floor(Math.random()*redHearts.length)];
@@ -219,12 +225,42 @@ function showLove(id){
   loveMsg.classList.remove('hidden');
 }
 
+// --- Smooth volume fade function ---
+function fadeVolumeTo(targetVolume) {
+  // Clear any existing fade
+  if (volumeFadeInterval) {
+    clearInterval(volumeFadeInterval);
+  }
+  
+  volumeFadeInterval = setInterval(() => {
+    const currentVolume = bgMusic.volume;
+    
+    if (Math.abs(currentVolume - targetVolume) < FADE_SPEED) {
+      // Close enough, just set it and stop
+      bgMusic.volume = targetVolume;
+      clearInterval(volumeFadeInterval);
+      volumeFadeInterval = null;
+    } else if (currentVolume < targetVolume) {
+      // Fade up
+      bgMusic.volume = Math.min(currentVolume + FADE_SPEED, targetVolume);
+    } else {
+      // Fade down
+      bgMusic.volume = Math.max(currentVolume - FADE_SPEED, targetVolume);
+    }
+  }, 50); // Update every 50ms for smooth fade
+}
+
 // --- Soften volume while focusing/typing Q3 ---
 textBox.addEventListener('focus', () => {
-  bgMusic.volume = 0.6; // soften to 60%
+  fadeVolumeTo(TYPING_VOLUME); // Smoothly fade to 40%
 });
+
 textBox.addEventListener('input', () => {
-  bgMusic.volume = 0.6;
+  fadeVolumeTo(TYPING_VOLUME); // Smoothly fade to 40%
+});
+
+textBox.addEventListener('blur', () => {
+  fadeVolumeTo(NORMAL_VOLUME); // Smoothly fade back to 100%
 });
 
 // --- Shake textarea for Q3 ---
@@ -237,7 +273,8 @@ function shakeTextBox() {
 
 // --- Finish ---
 function finish() {
-  bgMusic.volume = 1.0; // restore to full
+  fadeVolumeTo(NORMAL_VOLUME); // Smoothly restore to full volume
+  
   const q3Friend = document.getElementById('friend').checked;
   const q3Special = document.getElementById('special').checked;
   const textValue = textBox.value.trim();
@@ -258,11 +295,11 @@ function finish() {
   finalScreen.scrollIntoView({behavior: 'smooth'});
 
   document.getElementById('userStatement').innerText =
-    "I smiled a lot making this, I'm really glad I shared this with you. May God bless you. — Octopus 💖";
+    "I smiled a lot making this, I'm really glad I shared this with you. May God bless you. — Octopus 🐙";
 }
 
 // --- Floating emojis ---
-const symbols = ['❤️','🌸','💐','💛','💜'];
+const symbols = ['💕','🐰','🐙','💖','🌸'];
 function createFloating() {
   const span = document.createElement('span');
   span.innerText = symbols[Math.floor(Math.random()*symbols.length)];
